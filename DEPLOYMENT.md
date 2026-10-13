@@ -8,10 +8,12 @@ with filters and search covering the full archive.
 ## Deploy on Vercel
 
 1. Push this project to a Git provider and import that repository in Vercel.
-2. Set the project root to the repository root. Use the **Other** framework
-   preset; leave the build and output-directory fields empty.
+2. Set the project root to the repository root and let Vercel detect the Flask
+   app from the root `app.py`. Keep the build and output-directory settings at
+   their defaults.
 3. Deploy. Vercel reads the Python dependencies from the root
-   `requirements.txt` and routes the site and API through `api/index.py`.
+   `requirements.txt`; `vercel.json` includes the frontend and official archive
+   in the Flask function bundle.
 4. After deployment, check `https://<your-domain>/api/health` for
    `"status": "healthy"` and
    `https://<your-domain>/api/cbit-pdf-placements` for a JSON `records` array
@@ -19,13 +21,12 @@ with filters and search covering the full archive.
    **7,898 placement records loaded** and the pager shows **316 pages**.
 5. In Vercel's project settings, assign a domain if you want a custom URL.
 
-`vercel.json` explicitly bundles the archive and frontend assets with the
-Python function. On Vercel, SQLite is placed under `/tmp` so the function can
-start on its read-only deployment filesystem. `/tmp` is temporary and
-per-instance: CSV uploads and other database changes are not durable there.
-The homepage's official placement archive is bundled with each deployment and
-does not depend on SQLite. For durable uploads or editable database records,
-configure `DATABASE_URL` to a persistent PostgreSQL database before deploying.
+On Vercel, SQLite is placed under `/tmp` so the function can start on its
+read-only deployment filesystem. `/tmp` is temporary and per-instance: CSV
+uploads and other database changes are not durable there. The homepage's
+official placement archive is bundled with each deployment and does not
+depend on SQLite. For durable uploads or editable database records, configure
+`DATABASE_URL` to a persistent PostgreSQL database before deploying.
 
 ## Deploy with Docker
 

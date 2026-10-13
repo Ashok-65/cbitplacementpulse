@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "includeFiles": [
+        "Backend/data/cbit_pdf_placements.json",
+        "Frontend/**"
+      ]
+    }
+  }
+}

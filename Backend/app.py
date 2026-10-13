@@ -634,6 +634,13 @@ def seed_demo_data():
 
 @app.route('/api/health', methods=['GET'])
 def health_check():
+    if not os.path.isfile(CBIT_PDF_ARCHIVE_PATH):
+        logger.error("CBIT PDF placement archive is missing: %s", CBIT_PDF_ARCHIVE_PATH)
+        return jsonify({
+            'status': 'unhealthy',
+            'error': 'The CBIT PDF placement archive is unavailable.'
+        }), 503
+
     return jsonify({
         'status': 'healthy',
         'timestamp': datetime.utcnow().isoformat()
