@@ -260,6 +260,11 @@
         @keyframes boot-logo { 0%, 100% { transform: scale(.96) rotate(-2deg); } 50% { transform: scale(1.04) rotate(2deg); } }
         @media (prefers-reduced-motion: reduce) { .pulse-boot { transition-duration: .01ms; } .pulse-boot::before, .pulse-boot::after, .pulse-boot-logo, .pulse-boot-status::before { animation: none; } }
     </style>
+    <!-- Vercel Web Analytics -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
     <section id="pulseBoot" class="pulse-boot" aria-label="Loading PlacementPulse" role="status">
